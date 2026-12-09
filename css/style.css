@@ -1,0 +1,451 @@
+/* =========================================================================
+   1. PALETTE & VARIABLES CSS (Section 5.1 du TP)
+   ========================================================================= */
+:root {
+  --primary: #0F766E;
+  --primary-50: #F0FDFA;
+  --accent: #F59E0B;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --border: #CBD5E1;
+  --bg: #F8FAFC;
+}
+
+/* =========================================================================
+   2. BASE & TYPOGRAPHIE UNIFORME (Section 5.2 du TP)
+   ========================================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+/* =========================================================================
+   3. BARRE DE NAVIGATION (LOGO + CARRÉ VERT, LIENS, COMPTE)
+   ========================================================================= */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  gap: 24px;
+}
+
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav__logo::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-color: var(--primary);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.nav__logo strong {
+  color: var(--primary);
+  margin-left: -6px; /* Colle "Gesti" et "Shop" ensemble */
+}
+
+#nav-liens {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-right: auto;
+}
+
+#nav-liens a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+#nav-liens a:hover,
+#nav-liens a.actif {
+  color: var(--primary);
+  font-weight: 600;
+  border-bottom-color: var(--primary);
+}
+
+.nav__compte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__identite {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  font-size: 13px;
+}
+
+.nav__identite small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* =========================================================================
+   4. CONTENEUR PRINCIPAL & BOUTONS (Section 5.4 du TP)
+   ========================================================================= */
+.conteneur {
+  max-width: 1120px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: #115E59;
+}
+
+.btn--ghost {
+  background-color: #ffffff;
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background-color: var(--bg);
+}
+
+.btn--danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn:disabled {
+  background-color: #E2E8F0;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   5. BADGES & BANDEAUX D'ALERTE
+   ========================================================================= */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge--visiteur {
+  background-color: #E2E8F0;
+  color: var(--muted);
+}
+
+.badge--admin {
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+.badge--user {
+  background-color: var(--primary-50);
+  color: var(--primary);
+}
+
+.badge--danger {
+  background-color: #FEE2E2;
+  color: var(--danger);
+}
+
+.badge--warning {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.bandeau-info {
+  background-color: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E40AF;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.bandeau-alerte {
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+/* =========================================================================
+   6. CARTES & FORMULAIRES (M2 INSCRIPTION, M3 CONNEXION, M8 ADMIN)
+   ========================================================================= */
+.carte {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  max-width: 440px;
+  margin: 24px auto;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.grille-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.carte label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  background-color: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+.carte small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.erreur {
+  color: var(--danger);
+  font-size: 12px;
+  min-height: 16px;
+  margin-top: 3px;
+}
+
+#erreur-globale:not(:empty) {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: var(--danger);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.carte button[type="submit"] {
+  width: 100%;
+  margin-top: 18px;
+  padding: 10px 16px;
+}
+
+.carte > p:last-child {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.carte a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.carte a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================================
+   7. GRILLE 2 COLONNES (ÉCRAN ADMIN M8 & CATÉGORIES M7)
+   ========================================================================= */
+.page-admin,
+.page-split {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.page-admin .carte,
+.page-split .carte {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* =========================================================================
+   8. TABLEAUX, BARRE DE FILTRES, MODALE & TOASTS
+   ========================================================================= */
+.barre-filtres {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.barre-filtres input {
+  flex: 1;
+}
+
+.barre-filtres select {
+  width: 240px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+th {
+  background-color: var(--bg);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.num {
+  text-align: right;
+}
+
+.modale {
+  border: none;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 480px;
+  width: 90%;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+}
+
+.modale::backdrop {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.toasts {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+}
+
+.toast {
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 500;
+  background-color: var(--ink);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.toast--succes {
+  background-color: var(--success);
+}
+
+.toast--erreur {
+  background-color: var(--danger);
+}

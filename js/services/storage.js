@@ -21,4 +21,3 @@ return valeurParDefaut;
 // Écrit une valeur JS en la convertissant en JSON
 export const ecrire = (cle, valeur) => localStorage.setItem(cle, JSON.stringify(valeur));
 export const supprimer = (cle) => localStorage.removeItem(cle);
-js/services/seed.js 
