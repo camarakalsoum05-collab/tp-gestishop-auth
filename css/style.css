@@ -449,3 +449,67 @@ th {
 .toast--erreur {
   background-color: var(--danger);
 }
+
+
+/* =========================================================================
+   9. CATALOGUE PRODUITS — MA PARTIE
+   ========================================================================= */
+
+.entete-catalogue {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.table-produits {
+    margin-top: 20px;
+}
+
+.table-produits tbody tr:hover {
+    background-color: var(--primary-50);
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#form label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#form button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#form button[type="submit"] {
+    background-color: var(--primary);
+    color: white;
+}
+
+#form button[type="submit"]:hover {
+    background-color: #115E59;
+}
+
+#annuler {
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+#form small {
+    color: var(--danger);
+    font-size: 12px;
+}

@@ -1,4 +1,4 @@
-
+``
 import {
     listerProduits,
     creerProduit,
@@ -25,8 +25,8 @@ const ligneProduit = ({ id, nom, categorie, prix, stock, note }, peutModifier) =
     <td class="num">${formatPrix(prix)}</td>
     <td class="num">
         ${stock === 0
-            ? '<span class="badge badge--danger">Rupture</span>'
-            : stock}
+        ? '<span class="badge badge--danger">Rupture</span>'
+        : stock}
     </td>
     <td class="num">★ ${Number(note).toFixed(1)}</td>
 
@@ -298,7 +298,9 @@ const gabaritPage = ({ peutModifier, aucuneCategorie }) => {
     `).join("");
 
     return `
-        <h1>Catalogue produits</h1>
+            <div class="entete-catalogue">
+                <h1>Catalogue produits</h1>
+            </div>
 
         ${aucuneCategorie ? `
             <p>
@@ -314,7 +316,7 @@ const gabaritPage = ({ peutModifier, aucuneCategorie }) => {
             </button>
         ` : ""}
 
-        <div>
+        <div class="barre-filtres">
             <input
                 placeholder="Rechercher un produit"
                 id="rechercher"
@@ -326,7 +328,7 @@ const gabaritPage = ({ peutModifier, aucuneCategorie }) => {
             </select>
         </div>
 
-        <table>
+        <table class="table-produits">
             <thead>
                 <tr>
                     <th>Produit</th>
