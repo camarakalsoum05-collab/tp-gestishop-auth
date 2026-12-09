@@ -1,43 +1,84 @@
+import { deconnecter } from "../services/auth.js";
 import { escapeHtml } from "../utils/helpers.js";
 
+/**
+ * Génère et affiche la barre de navigation avec les classes exactes de style.css
+ * @param {Object|null} session - L'utilisateur connecté ou null
+ */
 export const renderNavbar = (session) => {
-  const navLiens = document.querySelector("#nav-liens");
-  const navCompte = document.querySelector("#nav-compte");
+  const conteneur =
+    document.querySelector("#navbar") || document.querySelector("header");
+  if (!conteneur) return;
+
   const hashActuel = location.hash || "#/produits";
 
-  // 1. Liens de navigation au centre (le lien Utilisateurs n'apparaît que pour l'admin)
-  const liens = [
-    { href: "#/produits", texte: "Produits" },
-    { href: "#/categories", texte: "Catégories" },
-    ...(session?.role === "admin" ? [{ href: "#/utilisateurs", texte: "Utilisateurs" }] : []),
-  ];
+  // Liens principaux
+  let liensHtml = `
+    <a href="#/produits" class="${hashActuel === "#/produits" ? "actif" : ""}">
+      Produits
+    </a>
+    <a href="#/categories" class="${hashActuel === "#/categories" ? "actif" : ""}">
+      Catégories
+    </a>
+  `;
 
-  navLiens.innerHTML = liens
-    .map(
-      ({ href, texte }) =>
-        `<a href="${href}" class="${hashActuel === href ? "actif" : ""}">${texte}</a>`
-    )
-    .join("");
-
-  // 2. Partie droite : Visiteur OU Utilisateur/Admin connecté
-  if (!session) {
-    navCompte.innerHTML = `
-      <span class="badge badge--visiteur">Visiteur</span>
-      <a href="#/connexion" class="btn btn--ghost">Se connecter</a>
-      <a href="#/inscription" class="btn btn--primary">Créer un compte</a>
+  // Lien réservé aux administrateurs (RG06)
+  if (session && session.role === "admin") {
+    liensHtml += `
+      <a href="#/utilisateurs" class="${hashActuel === "#/utilisateurs" ? "actif" : ""}">
+        Utilisateurs
+      </a>
     `;
-    return;
   }
 
-  // Calcule les 2 initiales (ex: "Admin" + "GestiShop" -> "AG")
-  const initiales = `${session.prenom[0] ?? ""}${session.nom[0] ?? ""}`.toUpperCase();
+  // Zone droite : compte connecté OU visiteur (Connexion / Inscription)
+  let compteHtml = "";
+  if (session) {
+    const initiales = `${(session.prenom || "U")[0]}${(session.nom || "")[0]}`.toUpperCase();
+    const classeBadge = session.role === "admin" ? "badge--admin" : "badge--user";
 
-  navCompte.innerHTML = `
-    <span class="avatar">${escapeHtml(initiales)}</span>
-    <span class="nav__identite">
-      <strong>${escapeHtml(session.prenom)} ${escapeHtml(session.nom)}</strong>
-      <small>${session.role === "admin" ? "Administrateur" : "Utilisateur"}</small>
-    </span>
-    <button type="button" id="btn-deconnexion" class="btn btn--ghost">Déconnexion</button>
+    compteHtml = `
+      <div class="nav__compte">
+        <div class="avatar">${escapeHtml(initiales)}</div>
+        <div class="nav__identite">
+          <strong>${escapeHtml(session.prenom || "")} ${escapeHtml(session.nom || "")}</strong>
+          <small>${escapeHtml(session.email || "")}</small>
+        </div>
+        <span class="badge ${classeBadge}">${escapeHtml(session.role || "user")}</span>
+        <button type="button" id="btn-deconnexion" class="btn btn--ghost">
+          Déconnexion
+        </button>
+      </div>
+    `;
+  } else {
+    compteHtml = `
+      <div class="nav__compte">
+        <span class="badge badge--visiteur">Visiteur</span>
+        <a href="#/connexion" class="btn btn--ghost">Connexion</a>
+        <a href="#/inscription" class="btn btn--primary">Inscription</a>
+      </div>
+    `;
+  }
+
+  conteneur.innerHTML = `
+    <nav class="nav">
+      <a href="#/produits" class="nav__logo">
+        Gesti<strong>Shop</strong>
+      </a>
+      <div id="nav-liens">
+        ${liensHtml}
+      </div>
+      ${compteHtml}
+    </nav>
   `;
+
+  // Gestion du clic sur le bouton Déconnexion
+  const btnDeconnexion = conteneur.querySelector("#btn-deconnexion");
+  if (btnDeconnexion) {
+    btnDeconnexion.addEventListener("click", () => {
+      deconnecter();
+      location.hash = "#/connexion";
+    });
+  }
 };
+
