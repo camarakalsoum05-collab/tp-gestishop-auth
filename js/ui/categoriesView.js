@@ -1,1 +1,3 @@
-export const afficherCategories = (conteneur) => { conteneur.innerHTML = "<h1>Catégories (en cours)</h1>"; };
+export const afficherCategories = (conteneur) => {
+     conteneur.innerHTML = "<h1>Catégories (en cours)</h1>";
+     };

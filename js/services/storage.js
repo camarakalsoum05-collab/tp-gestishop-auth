@@ -1,9 +1,9 @@
 // js/services/storage.js — FOURNI
 export const KEYS = Object.freeze({
-    UERS:"gs_users",
+    USERS:"gs_users",
     SESSION:"gs_session",
     CATEGORIES:"gs_categories",
-     PRODUITS:"gs_produits",
+    PRODUITS:"gs_produits",
 
 });
 // Lit une clé et la convertit depuis JSON (valeur par défaut si absente)
