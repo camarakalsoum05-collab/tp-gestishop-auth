@@ -116,7 +116,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-left: auto;
+  margin-left: 70%;
 }
 
 .avatar {
@@ -177,13 +177,13 @@ h2 {
 }
 
 .btn--ghost {
-  background-color: #ffffff;
+  background-color:var(--primary-50);
   border-color: var(--border);
   color: var(--ink);
 }
 
 .btn--ghost:hover {
-  background-color: var(--bg);
+  background-color: var(--danger);
 }
 
 .btn--danger {
@@ -261,7 +261,7 @@ h2 {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 32px;
-  max-width: 440px;
+  max-width: 700px;
   margin: 24px auto;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
